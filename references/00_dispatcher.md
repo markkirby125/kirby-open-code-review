@@ -27,7 +27,7 @@ named OCR?
         whole files / no meaningful diff? → scan
         "delegate" / "Grok reviews"? → delegate
         else → review (default)
-        Cost mode prompt (review/scan only; skip for delegate) → low (glm-5.3-flash, --effort high) | high (glm-5.4, --effort high)
+        Cost mode prompt (review/scan only; skip for delegate) → low (glm-5.3-flash, --effort high) | high (glm-5.4, --effort medium)
         Preflight B (LLM) — review/scan only; skip for delegate
         Preflight C (preview + output dir)
 ```
@@ -38,10 +38,10 @@ Whenever this skill is invoked for `review` or `scan`, **ask the user to choose 
 
 | Mode | Model (`--model`) | Effort (`--effort`, review only) | When to pick |
 |---|---|---|---|
-| **Low cost** *(recommended default)* | `glm-5.3-flash` | `high` *(CLI max; `ocr` v1.14.8 only accepts `low\|medium\|high`, rejecting `max`)* | Routine diffs, large multi-file sweeps, quick re-reviews |
-| **High cost** | `glm-5.4` | `high` *(3 review rounds)* | Deep / high-risk reviews where maximum reasoning quality matters |
+| **Low cost** *(recommended default)* | `glm-5.3-flash` | `high` *(3 review rounds — CLI max)* | Routine diffs, large multi-file sweeps, quick re-reviews |
+| **High cost** | `glm-5.4` | `medium` *(2 review rounds)* | Deep / high-risk reviews where maximum reasoning quality matters |
 
-Always pass `--model <selected-model>` explicitly on every `ocr review` / `ocr scan` call (including `--resume`), and pass `--effort high` on every `ocr review` call (`scan` has no `--effort` flag), rather than relying on `config.json`.
+Always pass `--model <selected-model>` explicitly on every `ocr review` / `ocr scan` call (including `--resume`), and pass the matching `--effort` (`high` for Low cost, `medium` for High cost) on every `ocr review` call (`scan` has no `--effort` flag), rather than relying on `config.json`.
 
 ## Preflight
 
@@ -55,7 +55,7 @@ Preflight OK
   ocr: /path/to/ocr  (v1.12.2)
   git: 2.55.0  repo: /path/to/repo
   provider: z-ai-coding  model: glm-5.3-flash  key: SET
-  cost mode: low (glm-5.3-flash, effort=high) | high (glm-5.4, effort=high)
+  cost mode: low (glm-5.3-flash, effort=high) | high (glm-5.4, effort=medium)
   llm test: OK
   mode: review
 ```
@@ -149,8 +149,7 @@ If you must pass `background: true`, set Grok `timeout` to `0` (run until exit) 
 
 Always:
 
-- `--model glm-5.3-flash` (Low cost) or `--model glm-5.4` (High cost), matching the user's selected cost mode
-- `--effort high` on `ocr review` (maximum CLI effort preset for both modes; omit on `ocr scan`)
+- `--model glm-5.3-flash --effort high` (Low cost) or `--model glm-5.4 --effort medium` (High cost), matching the user's selected cost mode (omit `--effort` on `ocr scan`)
 - `--audience agent --color never`
 - `--format json --output <scratch>/ocr-<mode>.json` (create the parent dir)
 - Read the output file in full. Do not pipe OCR through `head`/`tail`.
