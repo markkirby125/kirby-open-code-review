@@ -150,6 +150,7 @@ If you must pass `background: true`, set Grok `timeout` to `0` (run until exit) 
 Always:
 
 - `--model glm-5.3-flash --effort high` (Low cost) or `--model glm-5.4 --effort medium` (High cost), matching the user's selected cost mode (omit `--effort` on `ocr scan`)
+- `--concurrency 2` on `z-ai-coding` (or any multi-file review/scan > ~10 files) — OCR's default concurrency of `8` triggers z.ai rate limits and `partial` failed-file runs on large diffs
 - `--audience agent --color never`
 - `--format json --output <scratch>/ocr-<mode>.json` (create the parent dir)
 - Read the output file in full. Do not pipe OCR through `head`/`tail`.
@@ -228,4 +229,5 @@ Review-only → report, do not edit. "Review and fix" → apply safe critical/hi
 | `npm install -g` without being asked | Print the install error and stop |
 | `ocr llm test` / inspect snippet in **delegate** | Skip; print `provider/model/key/llm test: skipped` |
 | Resume workspace **review** | Not supported (scan resume is) |
+| Default `--concurrency 8` on large `z-ai-coding` diffs | Pass `--concurrency 2` to avoid 429 bursts and `partial` failed-file runs |
 | Truncate stdout | `--output` + full file read |

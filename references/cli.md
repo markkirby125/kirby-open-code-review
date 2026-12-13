@@ -84,7 +84,7 @@ sys.exit(0 if m and (int(m.group(1)), int(m.group(2))) >= need[:2] else 1)
 |---|---|
 | `--effort low\|medium\|high` | **Review only.** Default medium = 2 rounds. Group wall ≈ OCR `--timeout` minutes × rounds. |
 | `--timeout <min>` | OCR clock: minutes per concurrent task, default 15. Not Grok `timeout` (ms). |
-| `--concurrency <n>` | Default 8. Lower if the provider rate-limits. |
+| `--concurrency <n>` | Default 8. Pass `--concurrency 2` on `z-ai-coding` (and multi-file runs > ~10 files) to avoid 429 bursts and `partial` runs. |
 | `--exclude '<a,b>'` | gitignore-style; merged with `rule.json` excludes. |
 | `--provider` / `--model` | This-run override. `ocr llm providers` lists built-ins. |
 | `--max-tokens` | Per-group prompt ceiling. |
